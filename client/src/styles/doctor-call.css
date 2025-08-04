@@ -1,0 +1,647 @@
+/* 📁 File Path: voice-call-system/client/src/styles/doctor-call.css */
+
+/* Doctor Voice Call Container */
+.doctor-voice-container {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  overflow: hidden;
+}
+
+.doctor-voice-container.landscape {
+  flex-direction: row;
+}
+
+.doctor-voice-container.portrait {
+  flex-direction: column;
+}
+
+/* Patient Information Panel */
+.patient-panel {
+  flex: 0 0 300px;
+  background: rgba(55, 65, 81, 0.9);
+  border-right: 1px solid rgba(75, 85, 99, 0.5);
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.patient-panel.hidden {
+  transform: translateX(-100%);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  background: rgba(31, 41, 55, 0.8);
+}
+
+.panel-header h3 {
+  color: #F3F4F6;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.panel-toggle-btn {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+}
+
+.panel-toggle-btn:hover {
+  color: #F3F4F6;
+  background: rgba(75, 85, 99, 0.5);
+}
+
+/* Patient Info Styles */
+.patient-info-container {
+  padding: 1rem;
+  color: #E5E7EB;
+}
+
+.info-section {
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  color: #60A5FA;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.info-item.medical-item {
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 0.75rem;
+}
+
+.info-label {
+  color: #9CA3AF;
+  font-weight: 500;
+  min-width: 70px;
+}
+
+.info-value {
+  color: #E5E7EB;
+  text-align: right;
+  word-break: break-word;
+}
+
+.medical-text {
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  background: rgba(31, 41, 55, 0.5);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.no-data {
+  color: #6B7280;
+  font-style: italic;
+}
+
+.has-data {
+  color: #FCD34D;
+}
+
+.phone-number {
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+
+.blood-type {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.call-status-section {
+  border-top: 1px solid rgba(75, 85, 99, 0.5);
+  padding-top: 1rem;
+}
+
+.call-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #10B981;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
+  animation: pulse 2s infinite;
+}
+
+.emergency-section {
+  border-top: 1px solid rgba(239, 68, 68, 0.3);
+  padding-top: 1rem;
+}
+
+.emergency-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #FCA5A5;
+}
+
+.emergency-icon {
+  font-size: 1rem;
+}
+
+.quick-actions {
+  border-top: 1px solid rgba(75, 85, 99, 0.5);
+  padding-top: 1rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #60A5FA;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-width: 0;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.info-footer {
+  border-top: 1px solid rgba(75, 85, 99, 0.3);
+  padding-top: 0.5rem;
+  margin-top: 1rem;
+}
+
+.update-time {
+  color: #6B7280;
+  font-size: 0.7rem;
+}
+
+.info-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  color: #9CA3AF;
+}
+
+.loading-spinner.small {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+  margin-bottom: 1rem;
+}
+
+/* Main Call Area */
+.main-call-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.call-controls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.info-toggle-btn,
+.prescription-toggle-btn {
+  background: rgba(55, 65, 81, 0.8);
+  border: none;
+  color: #9CA3AF;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.info-toggle-btn:hover,
+.prescription-toggle-btn:hover {
+  background: rgba(75, 85, 99, 0.8);
+  color: #F3F4F6;
+}
+
+.call-status-info {
+  text-align: center;
+  flex: 1;
+}
+
+.peer-status {
+  color: #10B981;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+
+.latency-info {
+  color: #6B7280;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+
+.control-button.start-btn {
+  background: #10B981;
+  color: #ffffff;
+}
+
+/* Prescription Panel */
+.prescription-panel {
+  flex: 0 0 350px;
+  background: rgba(55, 65, 81, 0.9);
+  border-left: 1px solid rgba(75, 85, 99, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.prescription-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #E5E7EB;
+}
+
+.prescription-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  background: rgba(31, 41, 55, 0.8);
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.patient-name {
+  font-weight: 600;
+  color: #F3F4F6;
+  font-size: 0.9rem;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.templates-btn,
+.copy-btn,
+.download-btn {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #60A5FA;
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.templates-btn:hover,
+.copy-btn:hover:not(:disabled),
+.download-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.copy-btn:disabled,
+.download-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Templates Panel */
+.templates-panel {
+  background: rgba(31, 41, 55, 0.95);
+  border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.templates-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.templates-header h4 {
+  color: #F3F4F6;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.close-templates {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.25rem;
+}
+
+.templates-list {
+  padding: 0.5rem;
+}
+
+.template-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: rgba(55, 65, 81, 0.5);
+  border: 1px solid rgba(75, 85, 99, 0.3);
+  border-radius: 4px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: right;
+}
+
+.template-item:hover {
+  background: rgba(75, 85, 99, 0.5);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.template-name {
+  color: #F3F4F6;
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.template-preview {
+  color: #9CA3AF;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+/* Prescription Editor */
+.prescription-editor {
+  flex: 1;
+  position: relative;
+  padding: 1rem;
+}
+
+.prescription-textarea {
+  width: 100%;
+  height: 100%;
+  background: rgba(31, 41, 55, 0.5);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  border-radius: 6px;
+  color: #E5E7EB;
+  padding: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: none;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.prescription-textarea:focus {
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.1);
+}
+
+.prescription-textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.prescription-textarea::placeholder {
+  color: #6B7280;
+  font-style: italic;
+}
+
+.editor-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(31, 41, 55, 0.9);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  color: #9CA3AF;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Prescription Footer */
+.prescription-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(75, 85, 99, 0.5);
+  background: rgba(31, 41, 55, 0.3);
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.word-count {
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+.last-saved {
+  color: #10B981;
+}
+
+.saving-indicator {
+  color: #F59E0B;
+}
+
+.footer-right {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.save-btn,
+.clear-btn {
+  background: rgba(55, 65, 81, 0.8);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  color: #9CA3AF;
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #10B981;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #EF4444;
+}
+
+.save-btn:disabled,
+.clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status Messages */
+.status-message {
+  margin: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.status-message.inactive {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #FCA5A5;
+}
+
+.status-message.active {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6EE7B7;
+}
+
+.keyboard-shortcuts {
+  padding: 0.5rem 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.keyboard-shortcuts small {
+  color: #6B7280;
+  font-size: 0.7rem;
+}
+
+/* Responsive Design for Doctor Interface */
+@media (max-width: 1200px) {
+  .patient-panel,
+  .prescription-panel {
+    flex-basis: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .doctor-voice-container.portrait .patient-panel,
+  .doctor-voice-container.portrait .prescription-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    flex-basis: auto;
+  }
+  
+  .doctor-voice-container.portrait .patient-panel.hidden {
+    transform: translateY(-100%);
+  }
+  
+  .call-controls-header {
+    padding: 0.75rem;
+  }
+  
+  .info-toggle-btn,
+  .prescription-toggle-btn {
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .prescription-header {
+    padding: 0.75rem;
+  }
+  
+  .header-actions {
+    gap: 0.25rem;
+  }
+  
+  .templates-btn,
+  .copy-btn,
+  .download-btn {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+  }
+  
+  .prescription-editor {
+    padding: 0.75rem;
+  }
+  
+  .prescription-textarea {
+    font-size: 0.8rem;
+    padding: 0.75rem;
+  }
+}
