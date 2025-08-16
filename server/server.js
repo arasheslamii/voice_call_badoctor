@@ -14,7 +14,7 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
-    origin: ["http://localhost:3002", "http://localhost:5003"],
+origin: [process.env.FRONTEND_URL || "http://localhost:3003", "http://localhost:5003"],
     methods: ["GET", "POST"],
     credentials: true
   },
@@ -30,7 +30,7 @@ app.use(helmet());
 app.use(compression());
 app.use(morgan('dev'));
 app.use(cors({
-  origin: ["http://localhost:3002", "http://localhost:5003"],
+origin: [process.env.FRONTEND_URL || "http://localhost:3003", "http://localhost:5003"],
   credentials: true
 }));
 app.use(express.json());
@@ -252,8 +252,9 @@ app.post('/api/voice/create-session', async (req, res) => {
     initializeRoomState(roomName);
 
     // Generate URLs
-    const doctorUrl = `http://localhost:3002/voice/doctor/${sessionId}`;
-    const patientUrl = `http://localhost:3002/voice/patient/${sessionId}`;
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3003';
+const doctorUrl = `${FRONTEND_URL}/voice/doctor/${sessionId}`;
+const patientUrl = `${FRONTEND_URL}/voice/patient/${sessionId}`;
 
     // Save session to database
     await db.collection('voiceSessions').insertOne({
@@ -503,8 +504,9 @@ app.get('/api/voice/test-session', async (req, res) => {
     initializeRoomState(roomName);
 
     // Generate URLs
-    const doctorUrl = `http://localhost:3002/voice/doctor/${sessionId}`;
-    const patientUrl = `http://localhost:3002/voice/patient/${sessionId}`;
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3003';
+const doctorUrl = `${FRONTEND_URL}/voice/doctor/${sessionId}`;
+const patientUrl = `${FRONTEND_URL}/voice/patient/${sessionId}`;
 
     res.json({
       success: true,
@@ -836,7 +838,7 @@ const PORT = process.env.PORT || 5003;
 server.listen(PORT, () => {
   console.log('\n🎙️ ═══════════════════════════════════════════════════════════════');
   console.log(`📞 Voice Call System Server running on port ${PORT}`);
-  console.log('🌐 Client will run on: http://localhost:3002');
+console.log(`🌐 Client will run on: ${process.env.FRONTEND_URL || 'http://localhost:3003'}`);
   console.log('');
   console.log('📋 AVAILABLE ENDPOINTS:');
   console.log(`   ❤️  Health: http://localhost:${PORT}/api/voice/health`);
